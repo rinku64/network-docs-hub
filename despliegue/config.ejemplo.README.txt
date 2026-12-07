@@ -1,0 +1,7 @@
+Copia config.ejemplo.json a datos/config.json y ajústalo. Las opciones escritas en la línea de comandos
+tienen prioridad sobre este archivo. Significado:
+  lan      true para aceptar PCs de la red (false: solo esta PC)
+  https    true para cifrar la conexión (obligatorio si lan es true)
+  puerto   8443 (HTTPS) u 8080 (HTTP)
+  permitir redes o IPs que pueden entrar (lista). Ej.: ["10.20.100.0/24", "10.20.101.15"]
+  nombre   nombres o IPs extra del servidor para el certificado

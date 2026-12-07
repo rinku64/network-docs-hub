@@ -1,0 +1,7 @@
+{
+  "name": "mapa-de-red-pruebas",
+  "private": true,
+  "description": "Pruebas automáticas de Mapa de red (navegador simulado)",
+  "scripts": { "test": "node e2e/e2e.test.js && node e2e/estados.test.js && node e2e/comandos.test.js && node e2e/demo.test.js && node e2e/campo.test.js && node e2e/documentos.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

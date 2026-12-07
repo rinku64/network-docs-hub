@@ -1,0 +1,37 @@
+# Arranque automático en Linux (systemd).
+#
+# Instalación (como administrador del equipo):
+#   1. Copia esta carpeta del proyecto a /opt/mapa-de-red   (o ajusta las rutas de abajo).
+#   2. Crea un usuario sin privilegios:   sudo useradd --system --home /opt/mapa-de-red mapa-de-red
+#   3. sudo chown -R mapa-de-red: /opt/mapa-de-red
+#   4. Guarda las opciones en /opt/mapa-de-red/datos/config.json  (ver despliegue/config.ejemplo.json)
+#   5. sudo cp despliegue/mapa-de-red.service /etc/systemd/system/
+#      sudo systemctl daemon-reload && sudo systemctl enable --now mapa-de-red
+#   6. Ver el estado:  systemctl status mapa-de-red      Ver mensajes:  journalctl -u mapa-de-red -f
+
+[Unit]
+Description=Mapa de red (documentacion de red)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mapa-de-red
+WorkingDirectory=/opt/mapa-de-red
+ExecStart=/usr/bin/python3 /opt/mapa-de-red/servidor.py
+Restart=on-failure
+RestartSec=5
+
+# Protecciones del sistema: el servicio solo puede escribir en su carpeta de datos
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/mapa-de-red/datos
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
